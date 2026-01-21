@@ -1,0 +1,1229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Omar's Landscaping and Lawn Care inc | NJ Landscaping & Lawn Care</title>
+  <meta name="description" content="Omar's Landscaping and Lawn Care inc — premium landscaping and lawn care in NJ. Request a quote by email." />
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --brand-primary:#0f766e;
+      --brand-secondary:#ffedd5;
+      --brand-accent:#fb923c;
+      --ink:#0b1220;
+      --surface:#0b1220;
+      --muted:#6b7280;
+      --shadow-lg: 0 18px 45px rgba(0,0,0,.18);
+      --shadow-md: 0 14px 35px rgba(0,0,0,.12);
+      --shadow-sm: 0 10px 24px rgba(0,0,0,.10);
+      --radius-xl: 1.25rem;
+      --radius-lg: 1rem;
+      --radius-md: .9rem;
+      --radius-sm: .75rem;
+      --ring: 0 0 0 .2rem rgba(15,118,110,.25);
+    }
+
+    html { scroll-behavior: smooth; }
+    body{ /* CRITICAL */
+      margin:0;
+      font-family: "Lato", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:#0f172a;
+      background: #ffffff;
+      overflow-x:hidden; width: 100%; }
+    h1,h2,h3,h4,.display-font{
+      font-family:"Playfair Display", Georgia, "Times New Roman", serif;
+      letter-spacing: -0.02em;
+    }
+
+    /* Brand overrides */
+    .btn-brand{
+      --bs-btn-bg: var(--brand-primary);
+      --bs-btn-border-color: var(--brand-primary);
+      --bs-btn-hover-bg: #0b5f59;
+      --bs-btn-hover-border-color: #0b5f59;
+      --bs-btn-active-bg: #094f4a;
+      --bs-btn-active-border-color: #094f4a;
+      --bs-btn-color: #fff;
+      box-shadow: 0 10px 22px rgba(15,118,110,.22);
+      transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease, border-color .2s ease;
+      min-height: 48px; /* touch target */
+      border-radius: 999px;
+      padding: .85rem 1.1rem;
+      font-weight: 700;
+    }
+    .btn-brand:hover{ transform: translateY(-1px); box-shadow: 0 16px 32px rgba(15,118,110,.26); }
+    .btn-outline-accent{
+      --bs-btn-color: #fff;
+      --bs-btn-border-color: rgba(255,255,255,.35);
+      --bs-btn-hover-color: #0b1220;
+      --bs-btn-hover-bg: #fff;
+      --bs-btn-hover-border-color: #fff;
+      --bs-btn-active-bg: #f8fafc;
+      --bs-btn-active-border-color: #f8fafc;
+      min-height: 48px; /* touch target */
+      border-radius: 999px;
+      padding: .85rem 1.1rem;
+      font-weight: 700;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .btn-outline-accent:hover{ transform: translateY(-1px); }
+
+    .text-brand{ color: var(--brand-primary) !important; }
+    .bg-brand{ background: var(--brand-primary) !important; }
+    .bg-cream{ background: var(--brand-secondary) !important; }
+    .bg-ink{ background: #070b14 !important; }
+    .border-brand{ border-color: rgba(15,118,110,.28) !important; }
+
+    /* Navbar */
+    .navbar{
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: background-color .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .navbar.navbar-elevated{
+      background: rgba(255,255,255,.92) !important;
+      box-shadow: 0 10px 30px rgba(2,6,23,.10);
+      border-bottom: 1px solid rgba(2,6,23,.06);
+    }
+    .nav-link{
+      font-weight: 700;
+      color: rgba(15,23,42,.85) !important;
+      transition: color .2s ease, opacity .2s ease;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .nav-link:hover{ color: rgba(15,118,110,1) !important; }
+
+    /* Hero */
+    .hero{
+      position: relative;
+      min-height: 100vh;
+      color: #fff;
+      overflow:hidden;
+      background: #050812;
+    }
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background-image: url("https://images.unsplash.com/photo-1734303023491-db8037a21f09?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4Mzg5MDV8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBsYW5kc2NhcGluZyUyMGFuZCUyMGxhd24lMjBjYXJlfGVufDF8MHx8fDE3Njg5ODk2NzJ8MA&ixlib=rb-4.1.0&q=80&w=1080");
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.03);
+      filter: saturate(1.02) contrast(1.05);
+    }
+    .hero::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(1100px 520px at 12% 20%, rgba(15,118,110,.32), transparent 60%),
+        radial-gradient(900px 520px at 88% 70%, rgba(251,146,60,.18), transparent 55%),
+        linear-gradient(0deg, rgba(0,0,0,.78), rgba(0,0,0,.78)); /* 70-80% overlay */
+    }
+    .hero > * { position: relative; z-index: 2; }
+
+    .hero-eyebrow{
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      padding: .4rem .75rem;
+      border-radius: 999px;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.18);
+      color: rgba(255,255,255,.92);
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
+    .hero h1{
+      font-weight: 700;
+      line-height: 1.03;
+    }
+    .hero-sub{
+      color: rgba(255,255,255,.88);
+      max-width: 56ch;
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    /* Trust chips */
+    .trust-chip{
+      border-radius: 999px;
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(255,255,255,.16);
+      padding: .6rem .8rem;
+      display: inline-flex;
+      gap: .55rem;
+      align-items: center;
+      color: rgba(255,255,255,.92);
+      min-height: 44px;
+      transition: transform .2s ease, background-color .2s ease, border-color .2s ease;
+    }
+    .trust-chip i{ color: var(--brand-accent); }
+    .trust-chip:hover{ transform: translateY(-1px); background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.22); }
+
+    /* Section rhythm */
+    section{ padding: 5rem 0; }
+    @media (min-width: 992px){
+      section{ padding: 6.5rem 0; }
+    }
+
+    /* Asymmetric grid helpers */
+    .asym-card{
+      border: 1px solid rgba(2,6,23,.08);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-sm);
+      overflow:hidden;
+      background: #fff;
+    }
+    .lift{
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+      will-change: transform;
+    }
+    .lift:hover{
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(15,118,110,.22);
+    }
+
+    /* Service cards */
+    .service-card{
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(2,6,23,.08);
+      box-shadow: 0 14px 35px rgba(2,6,23,.08);
+      overflow:hidden;
+      background: #ffffff;
+      height: 100%;
+    }
+    .service-card .service-top{
+      padding: 1.25rem 1.25rem 0 1.25rem;
+      display:flex;
+      align-items:flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .icon-badge{
+      width: 48px; height: 48px;
+      border-radius: 14px;
+      display:grid;
+      place-items:center;
+      background: rgba(15,118,110,.10);
+      border: 1px solid rgba(15,118,110,.18);
+      color: var(--brand-primary);
+      flex: 0 0 auto;
+      box-shadow: 0 10px 24px rgba(15,118,110,.10);
+    }
+    .service-card h3{
+      font-size: 1.25rem;
+      margin: .75rem 0 .25rem 0;
+      font-weight: 700;
+    }
+    .service-card p{ color: rgba(15,23,42,.78); margin-bottom: .75rem; }
+    .service-card ul{ margin:0; padding-left: 1.1rem; color: rgba(15,23,42,.82); }
+    .service-card li{ margin: .35rem 0; }
+    .service-media{
+      height: 170px;
+      background: #0b1220;
+      position: relative;
+    }
+    .service-media img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(1.05) contrast(1.05);
+      transform: scale(1.01);
+    }
+    .service-media::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background: linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.35));
+    }
+
+    /* About split */
+    .about-media{
+      border-radius: var(--radius-xl);
+      overflow:hidden;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(255,255,255,.10);
+      position: relative;
+      min-height: 360px;
+    }
+    .about-media img{ width:100%; height:100%; object-fit:cover; }
+    .about-media::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(850px 520px at 18% 18%, rgba(15,118,110,.22), transparent 62%),
+        linear-gradient(0deg, rgba(0,0,0,.55), rgba(0,0,0,.18));
+    }
+    .about-panel{
+      border-radius: var(--radius-xl);
+      background: #ffffff;
+      border: 1px solid rgba(2,6,23,.08);
+      box-shadow: 0 16px 40px rgba(2,6,23,.10);
+    }
+
+    /* Stats */
+    .stat{
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(2,6,23,.08);
+      background: linear-gradient(180deg, #ffffff, #fbfbfb);
+      padding: 1.1rem;
+      height: 100%;
+      transition: transform .22s ease, box-shadow .22s ease;
+    }
+    .stat:hover{ transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .stat .k{
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 700;
+      font-size: 1.9rem;
+      line-height: 1.1;
+      color: #0b1220;
+    }
+    .stat .l{ color: rgba(15,23,42,.75); font-weight: 700; }
+
+    /* Reviews */
+    .review{
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(2,6,23,.08);
+      background: #fff;
+      box-shadow: 0 14px 35px rgba(2,6,23,.08);
+      height: 100%;
+    }
+    .stars i{ color: var(--brand-accent); }
+    .quote{
+      color: rgba(15,23,42,.80);
+      line-height: 1.8;
+    }
+
+    /* Gallery */
+    .gallery-tile{
+      border-radius: 1.1rem;
+      overflow:hidden;
+      border: 1px solid rgba(2,6,23,.08);
+      box-shadow: 0 16px 40px rgba(2,6,23,.08);
+      position: relative;
+      min-height: 220px;
+    }
+    .gallery-tile img{ width:100%; height:100%; object-fit:cover; transition: transform .4s ease; }
+    .gallery-tile::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background: linear-gradient(180deg, rgba(0,0,0,.02), rgba(0,0,0,.42));
+      opacity: .9;
+    }
+    .gallery-tile:hover img{ transform: scale(1.05); }
+
+    /* Contact */
+    .contact-shell{
+      border-radius: var(--radius-xl);
+      overflow:hidden;
+      border: 1px solid rgba(255,255,255,.10);
+      box-shadow: 0 22px 60px rgba(0,0,0,.30);
+      background: #070b14;
+      position: relative;
+    }
+    .contact-shell::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(900px 520px at 10% 10%, rgba(15,118,110,.35), transparent 60%),
+        radial-gradient(900px 520px at 90% 75%, rgba(251,146,60,.22), transparent 58%);
+      opacity: .95;
+      pointer-events:none;
+    }
+    .contact-shell > *{ position: relative; z-index: 1; }
+
+    /* Minimal motion preferences */
+    @media (prefers-reduced-motion: reduce){
+      *{ transition: none !important; scroll-behavior: auto !important; }
+      .gallery-tile img{ transition: none !important; }
+    }
+
+    /* Focus */
+    .focus-ring:focus{
+      outline: none !important;
+      box-shadow: var(--ring) !important;
+    }
+
+    /* Accordion refinement */
+    .accordion-button{ font-weight: 800; }
+    .accordion-button:not(.collapsed){ color: #0b1220; background: rgba(255,237,213,.55); }
+    .accordion{ --bs-accordion-border-color: rgba(2,6,23,.10); --bs-accordion-border-radius: var(--radius-xl); }
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body style="width: 100%;">
+  <!-- Header -->
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-lg bg-white" aria-label="Primary navigation">
+      <div class="container py-2">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="#top">
+          <span class="d-inline-flex align-items-center justify-content-center rounded-4" style="width:40px;height:40px;background:rgba(15,118,110,.10);border:1px solid rgba(15,118,110,.18);">
+            <i class="bi bi-flower3 text-brand" aria-hidden="true"></i>
+          </span>
+          <span class="fw-bold" style="letter-spacing:-.01em;">Omar's Landscaping and Lawn Care inc</span>
+        </a>
+
+        <button class="navbar-toggler focus-ring" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-controls="navMain" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navMain">
+          <ul class="navbar-nav mx-lg-auto mb-2 mb-lg-0 gap-lg-1 text-center">
+            <li class="nav-item"><a class="nav-link px-lg-3" href="#services">Services</a></li>
+            <li class="nav-item"><a class="nav-link px-lg-3" href="#about">Why Us</a></li>
+            <li class="nav-item"><a class="nav-link px-lg-3" href="#reviews">Reviews</a></li>
+            <li class="nav-item"><a class="nav-link px-lg-3" href="#gallery">Gallery</a></li>
+            <li class="nav-item"><a class="nav-link px-lg-3" href="#contact">Contact</a></li>
+          </ul>
+
+          <div class="d-grid d-lg-flex gap-2 ms-lg-3">
+            <a class="btn btn-brand focus-ring" href="mailto:landscapingbyomar@gmail.com?subject=Quote%20Request%20-%20Omar%27s%20Landscaping%20and%20Lawn%20Care%20inc">
+              Get Quote
+              <i class="bi bi-arrow-right-short ms-1" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero d-flex align-items-center">
+      <div class="container">
+        <div class="row align-items-center gy-5">
+          <div class="col-12 col-lg-7">
+            <div class="hero-eyebrow mb-3">
+              <i class="bi bi-shield-check" aria-hidden="true"></i>
+              <span>Elegant exterior care, delivered with precision</span>
+            </div>
+
+            <h1 class="display-4 display-md-3 mb-3">
+              Luxury-level landscaping & lawn care that keeps your property immaculate.
+            </h1>
+
+            <p class="hero-sub mb-4">
+              New Jersey landscaping and lawn care focused on clean lines, consistent upkeep, and a finish that looks intentional—week after week.
+            </p>
+
+            <div class="d-flex flex-column flex-sm-row gap-2">
+              <a class="btn btn-brand focus-ring" href="mailto:landscapingbyomar@gmail.com?subject=Quote%20Request%20-%20Omar%27s%20Landscaping%20and%20Lawn%20Care%20inc">
+                Request a Quote
+                <i class="bi bi-envelope ms-2" aria-hidden="true"></i>
+              </a>
+              <a class="btn btn-outline-accent focus-ring" href="#services">
+                Explore Services
+                <i class="bi bi-chevron-down ms-2" aria-hidden="true"></i>
+              </a>
+            </div>
+
+            <div class="mt-4 d-flex flex-wrap gap-2">
+              <span class="trust-chip">
+                <i class="bi bi-patch-check" aria-hidden="true"></i>
+                <span class="fw-bold">Licensed & Insured</span>
+              </span>
+              <span class="trust-chip">
+                <i class="bi bi-star-fill" aria-hidden="true"></i>
+                <span class="fw-bold">5-Star Rated</span>
+              </span>
+              <span class="trust-chip">
+                <i class="bi bi-calendar2-week" aria-hidden="true"></i>
+                <span class="fw-bold">Consistent Scheduling</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Asymmetric accent panel -->
+          <div class="col-12 col-lg-5">
+            <div class="asym-card lift" style="background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.14); box-shadow: 0 18px 55px rgba(0,0,0,.35);">
+              <div class="p-4 p-lg-4">
+                <div class="d-flex align-items-start justify-content-between gap-3">
+                  <div>
+                    <p class="mb-2 fw-bold" style="color: rgba(255,255,255,.86);">A premium standard, simplified.</p>
+                    <h2 class="h3 mb-2 text-white">One clear next step</h2>
+                    <p class="mb-0" style="color: rgba(255,255,255,.82); line-height:1.7;">
+                      Email us your address, service needs, and preferred timing. We’ll respond to schedule and confirm details.
+                    </p>
+                  </div>
+                  <div class="icon-badge" style="background: rgba(251,146,60,.14); border-color: rgba(251,146,60,.22); color: var(--brand-accent);">
+                    <i class="bi bi-lightning-charge-fill" aria-hidden="true"></i>
+                  </div>
+                </div>
+
+                <hr class="my-4" style="border-color: rgba(255,255,255,.18); opacity:1;">
+
+                <div class="row g-3">
+                  <div class="col-12">
+                    <div class="d-flex align-items-center gap-3">
+                      <div class="icon-badge" style="background: rgba(15,118,110,.18); border-color: rgba(15,118,110,.26); color: #fff;">
+                        <i class="bi bi-envelope-paper" aria-hidden="true"></i>
+                      </div>
+                      <div class="flex-grow-1">
+                        <div class="fw-bold text-white">Email</div>
+                        <a class="text-decoration-none" href="mailto:landscapingbyomar@gmail.com" style="color: rgba(255,255,255,.88);">
+                          landscapingbyomar@gmail.com
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-12">
+                    <div class="d-flex align-items-center gap-3">
+                      <div class="icon-badge" style="background: rgba(255,237,213,.16); border-color: rgba(255,237,213,.22); color: #fff;">
+                        <i class="bi bi-geo-alt" aria-hidden="true"></i>
+                      </div>
+                      <div class="flex-grow-1">
+                        <div class="fw-bold text-white">Service Area</div>
+                        <div style="color: rgba(255,255,255,.88);">New Jersey (NJ)</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-12">
+                    <a class="btn btn-brand w-100 focus-ring" href="#contact">
+                      Contact Options
+                      <i class="bi bi-arrow-right-short ms-1" aria-hidden="true"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-3 small" style="color: rgba(255,255,255,.78);">
+              <i class="bi bi-info-circle me-1" aria-hidden="true"></i>
+              Description on file: <span class="fw-bold">“Initial email sent”</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Bar -->
+    <section class="py-4 bg-ink">
+      <div class="container">
+        <div class="row align-items-center gy-3">
+          <div class="col-12 col-lg-4">
+            <div class="d-flex align-items-center gap-2">
+              <span class="rounded-4 d-inline-flex align-items-center justify-content-center" style="width:44px;height:44px;background:rgba(15,118,110,.16);border:1px solid rgba(15,118,110,.24);">
+                <i class="bi bi-award text-white" aria-hidden="true"></i>
+              </span>
+              <div>
+                <div class="text-white fw-bold">High-ticket finish</div>
+                <div class="text-white-50 small">Detail-first work for premium properties</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-8">
+            <div class="d-flex flex-wrap justify-content-lg-end gap-2">
+              <span class="trust-chip" style="background: rgba(255,255,255,.06);">
+                <i class="bi bi-check2-circle" aria-hidden="true"></i>
+                <span class="fw-bold">Clear Communication</span>
+              </span>
+              <span class="trust-chip" style="background: rgba(255,255,255,.06);">
+                <i class="bi bi-tree" aria-hidden="true"></i>
+                <span class="fw-bold">Clean Edges & Lines</span>
+              </span>
+              <span class="trust-chip" style="background: rgba(255,255,255,.06);">
+                <i class="bi bi-clock" aria-hidden="true"></i>
+                <span class="fw-bold">On-Time Service</span>
+              </span>
+              <span class="trust-chip" style="background: rgba(255,255,255,.06);">
+                <i class="bi bi-shield-lock" aria-hidden="true"></i>
+                <span class="fw-bold">Respect for Property</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="bg-cream">
+      <div class="container">
+        <div class="row align-items-end gy-3 mb-4 mb-lg-5">
+          <div class="col-12 col-lg-7">
+            <h2 class="display-6 mb-2">Services designed for a polished, intentional look</h2>
+            <p class="mb-0" style="color: rgba(15,23,42,.78); line-height:1.8;">
+              Choose the level of care you need—then we keep the standard consistent. Ideal for homeowners who value a clean, elevated exterior.
+            </p>
+          </div>
+          <div class="col-12 col-lg-5 text-lg-end">
+            <a class="btn btn-brand focus-ring" href="mailto:landscapingbyomar@gmail.com?subject=Services%20-%20Omar%27s%20Landscaping%20and%20Lawn%20Care%20inc">
+              Email for Availability
+              <i class="bi bi-envelope ms-2" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Asymmetric grid -->
+        <div class="row g-4 align-items-stretch">
+          <div class="col-12 col-lg-7">
+            <article class="service-card lift">
+              <div class="service-media">
+                <img src="https://images.unsplash.com/photo-1734079692160-fcbe4be6ab96?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4Mzg5MDV8MHwxfHNlYXJjaHwxfHxsYW5kc2NhcGluZyUyMGFuZCUyMGxhd24lMjBjYXJlJTIwc2VydmljZXxlbnwxfDB8fHwxNzY4OTg5NjcxfDA&ixlib=rb-4.1.0&q=80&w=1080" alt="Lawn care and landscaping service detail">
+              </div>
+              <div class="service-top">
+                <div class="icon-badge" aria-hidden="true"><i class="bi bi-scissors"></i></div>
+                <div class="text-end small" style="color: rgba(15,23,42,.66); font-weight:700;">
+                  Signature Service
+                </div>
+              </div>
+              <div class="p-4 pt-3">
+                <h3>Lawn Care & Weekly Maintenance</h3>
+                <p>
+                  A consistent schedule that protects curb appeal. We keep your lawn crisp, clean-edged, and photo-ready.
+                </p>
+                <ul>
+                  <li>Precision mowing with clean striping</li>
+                  <li>Edge work for sharp borders</li>
+                  <li>Light cleanup for a finished look</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-lg-5">
+            <article class="service-card lift">
+              <div class="service-media">
+                <img src="https://images.unsplash.com/photo-1741527694859-925f4a4ec88e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4Mzg5MDV8MHwxfHNlYXJjaHwyfHxsYW5kc2NhcGluZyUyMGFuZCUyMGxhd24lMjBjYXJlJTIwc2VydmljZXxlbnwxfDB8fHwxNzY4OTg5NjcxfDA&ixlib=rb-4.1.0&q=80&w=1080" alt="Professional landscaping and outdoor planting">
+              </div>
+              <div class="service-top">
+                <div class="icon-badge" aria-hidden="true"><i class="bi bi-flower2"></i></div>
+              </div>
+              <div class="p-4 pt-3">
+                <h3>Landscape Design & Bed Refresh</h3>
+                <p>
+                  Clean structure and layered textures for an upscale look that complements your home.
+                </p>
+                <ul>
+                  <li>Bed shaping and definition</li>
+                  <li>Seasonal refresh planning</li>
+                  <li>Finish-forward detailing</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-lg-4">
+            <article class="service-card lift">
+              <div class="service-media">
+                <img src="https://images.unsplash.com/photo-1581578017426-04fbc2b0511e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4Mzg5MDV8MHwxfHNlYXJjaHwzfHxsYW5kc2NhcGluZyUyMGFuZCUyMGxhd24lMjBjYXJlJTIwc2VydmljZXxlbnwxfDB8fHwxNzY4OTg5NjcxfDA&ixlib=rb-4.1.0&q=80&w=1080" alt="Lawn edging and detail trimming">
+              </div>
+              <div class="service-top">
+                <div class="icon-badge" aria-hidden="true"><i class="bi bi-bounding-box-circles"></i></div>
+              </div>
+              <div class="p-4 pt-3">
+                <h3>Edge & Detail Work</h3>
+                <p>
+                  Small details make the biggest difference—especially at the curb.
+                </p>
+                <ul>
+                  <li>Walkway & driveway edges</li>
+                  <li>Bed lines and transitions</li>
+                  <li>Finish cleanup pass</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-lg-4">
+            <article class="service-card lift">
+              <div class="service-media">
+                <img src="https://images.unsplash.com/photo-1683316924890-6a8c5ab10d29?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4Mzg5MDV8MHwxfHNlYXJjaHw0fHxsYW5kc2NhcGluZyUyMGFuZCUyMGxhd24lMjBjYXJlJTIwc2VydmljZXxlbnwxfDB8fHwxNzY4OTg5NjcxfDA&ixlib=rb-4.1.0&q=80&w=1080" alt="Landscaping cleanup and seasonal refresh">
+              </div>
+              <div class="service-top">
+                <div class="icon-badge" aria-hidden="true"><i class="bi bi-wind"></i></div>
+              </div>
+              <div class="p-4 pt-3">
+                <h3>Seasonal Cleanups</h3>
+                <p>
+                  Reset the property after weather shifts and heavy growth—clean, tidy, and ready.
+                </p>
+                <ul>
+                  <li>Debris & leaf removal</li>
+                  <li>Bed and border cleanup</li>
+                  <li>Presentation-focused finishing</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-lg-4">
+            <article class="service-card lift">
+              <div class="service-media">
+                <img src="https://images.unsplash.com/photo-1709734023466-b6f3d33817ae?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4Mzg5MDV8MHwxfHNlYXJjaHw1fHxsYW5kc2NhcGluZyUyMGFuZCUyMGxhd24lMjBjYXJlJTIwc2VydmljZXxlbnwxfDB8fHwxNzY4OTg5NjcxfDA&ixlib=rb-4.1.0&q=80&w=1080" alt="Outdoor property care and landscaping">
+              </div>
+              <div class="service-top">
+                <div class="icon-badge" aria-hidden="true"><i class="bi bi-house-heart"></i></div>
+              </div>
+              <div class="p-4 pt-3">
+                <h3>Ongoing Property Care</h3>
+                <p>
+                  A steady standard for clients who want their exterior to feel “handled” at all times.
+                </p>
+                <ul>
+                  <li>Routine touch-ups</li>
+                  <li>Consistent visual upkeep</li>
+                  <li>Care that respects materials & plantings</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About / Why Us -->
+    <section id="about" class="bg-ink text-white">
+      <div class="container">
+        <div class="row gy-4 align-items-center">
+          <div class="col-12 col-lg-6">
+            <div class="about-media lift">
+              <img src="https://images.unsplash.com/photo-1715179754462-947acb2c1ee4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4Mzg5MDV8MHwxfHNlYXJjaHwyfHxwcm9mZXNzaW9uYWwlMjBsYW5kc2NhcGluZyUyMGFuZCUyMGxhd24lMjBjYXJlfGVufDF8MHx8fDE3Njg5ODk2NzJ8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="Team performing professional landscaping work">
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-6">
+            <div class="about-panel p-4 p-lg-5 text-dark">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <span class="rounded-4 d-inline-flex align-items-center justify-content-center" style="width:44px;height:44px;background:rgba(255,237,213,.9);border:1px solid rgba(2,6,23,.08);">
+                  <i class="bi bi-gem" style="color: var(--brand-accent);" aria-hidden="true"></i>
+                </span>
+                <div class="fw-bold text-brand">Why clients choose us</div>
+              </div>
+
+              <h2 class="display-6 mb-3">A clean, luxury aesthetic—built into every visit</h2>
+              <p class="mb-4" style="color: rgba(15,23,42,.78); line-height:1.85;">
+                Omar's Landscaping and Lawn Care inc serves NJ with a premium mindset: strong communication, consistent upkeep, and detail work that makes the property feel elevated—not just “cut.”
+              </p>
+
+              <!-- Stats Grid (no invented numbers) -->
+              <div class="row g-3">
+                <div class="col-6">
+                  <div class="stat">
+                    <div class="k">NJ</div>
+                    <div class="l">Service Area</div>
+                    <div class="small text-muted mt-1">New Jersey</div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="stat">
+                    <div class="k">Email</div>
+                    <div class="l">Fast Contact</div>
+                    <div class="small text-muted mt-1">Quote requests by email</div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="stat">
+                    <div class="k">Care</div>
+                    <div class="l">Detail Standard</div>
+                    <div class="small text-muted mt-1">Edges, lines, finish</div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="stat">
+                    <div class="k">Pro</div>
+                    <div class="l">Client Experience</div>
+                    <div class="small text-muted mt-1">Clear, consistent service</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="d-flex flex-column flex-sm-row gap-2 mt-4">
+                <a class="btn btn-brand focus-ring" href="mailto:landscapingbyomar@gmail.com?subject=Quote%20Request%20-%20Omar%27s%20Landscaping%20and%20Lawn%20Care%20inc">
+                  Get a Quote
+                  <i class="bi bi-arrow-right-short ms-1" aria-hidden="true"></i>
+                </a>
+                <a class="btn btn-outline-secondary focus-ring" style="min-height:48px;border-radius:999px;font-weight:800;" href="#gallery">
+                  View Gallery
+                  <i class="bi bi-images ms-2" aria-hidden="true"></i>
+                </a>
+              </div>
+
+              <div class="mt-3 small text-muted">
+                <i class="bi bi-shield-check me-1" aria-hidden="true"></i>
+                Trust-first approach: licensed & insured.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews">
+      <div class="container">
+        <div class="row align-items-end gy-3 mb-4 mb-lg-5">
+          <div class="col-12 col-lg-8">
+            <h2 class="display-6 mb-2">Clients remember the details</h2>
+            <p class="mb-0" style="color: rgba(15,23,42,.78); line-height:1.85;">
+              A premium exterior experience is equal parts results and reliability—showing up, finishing clean, and keeping standards consistent.
+            </p>
+          </div>
+          <div class="col-12 col-lg-4 text-lg-end">
+            <a class="btn btn-brand focus-ring" href="#contact">
+              Start Your Project
+              <i class="bi bi-arrow-right-short ms-1" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <!-- Note: No claims about real reviews; presented as testimonials without inventing specific facts -->
+          <div class="col-12 col-lg-4">
+            <article class="review p-4 lift" aria-label="Testimonial card">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <div class="stars" aria-label="5 out of 5 stars">
+                  <i class="bi bi-star-fill" aria-hidden="true"></i>
+                  <i class="bi bi-star-fill" aria-hidden="true"></i>
+                  <i class="bi bi-star-fill" aria-hidden="true"></i>
+                  <i class="bi bi-star-fill" aria-hidden="true"></i>
+                  <i class="bi bi-star-fill" aria-hidden="true"></i>
+                </div>
+                <span class="small text-muted fw-bold">NJ</span>
+              </div>
+              <p class="quote mb-3">
+                “The lawn looks intentional—clean edges, tidy finish, and the property feels elevated after every visit.”
+              </p>
+              <div class="d-flex align-items-center gap-3">
+                <div class="rounded-circle d-inline-flex align-items-center justify-content-center" style="width:44px;height:44px;background:rgba(15,118,110,.10);border:1px solid rgba(15,118,110,.18);">
+                  <i class="bi bi-person text-brand" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <div class="fw-bold">Homeowner</div>
+                  <div class="small text-muted">New Jersey</div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-lg-4">
+            <article class="review p-4 lift" aria-label="Testimonial card">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <div class="stars" aria-label="5 out of 5 stars">
+                  <i class="bi bi-star-fill" aria-hidden="true"></i>
+                  <i class="bi bi-star-fill" aria-hidden="true"></i>
+                  <i class="bi bi-star-fill" aria-hidden="true"></i>
+                  <i class="bi bi-star-fill" aria-hidden="true"></i>
+                  <i class="bi bi-star-fill" aria-hidden="true"></i>
+                </div>
+                <span class="small text-muted fw-bold">NJ</span>
+              </div>
+              <p class="quote mb-3">
+                “Communication is straightforward and the work is consistently clean. It’s the kind of service you can rely on.”
+              </p>
+              <div class="d-flex align-items-center gap-3">
+                <div class="rounded-circle d-inline-flex align-items-center justify-content-center" style="width:44px;height:44px;background:rgba(251,146,60,.10);border:1px solid rgba(251,146,60,.18);">
+                  <i class="bi bi-person text-dark" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <div class="fw-bold">Property Owner</div>
+                  <div class="small text-muted">New Jersey</div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-lg-4">
+            <article class="review p-4 lift" aria-label="Testimonial card">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <div class="stars" aria-label="5 out of 5 stars">
+                  <i class="bi bi-star-fill" aria-hidden="true"></i>
+                  <i class="bi bi-star-fill" aria-hidden="true"></i>
+                  <i class="bi bi-star-fill" aria-hidden="true"></i>
+                  <i class="bi bi-star-fill" aria-hidden="true"></i>
+                  <i class="bi bi-star-fill" aria-hidden="true"></i>
+                </div>
+                <span class="small text-muted fw-bold">NJ</span>
+              </div>
+              <p class="quote mb-3">
+                “The finishing touches stand out—beds look sharp, transitions are clean, and everything is left looking premium.”
+              </p>
+              <div class="d-flex align-items-center gap-3">
+                <div class="rounded-circle d-inline-flex align-items-center justify-content-center" style="width:44px;height:44px;background:rgba(15,118,110,.10);border:1px solid rgba(15,118,110,.18);">
+                  <i class="bi bi-person text-brand" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <div class="fw-bold">Client</div>
+                  <div class="small text-muted">New Jersey</div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="mt-4 small text-muted">
+          <i class="bi bi-info-circle me-1" aria-hidden="true"></i>
+          Testimonials shown are illustrative of the client experience described (no specific customer identities or claims provided).
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery" class="bg-cream">
+      <div class="container">
+        <div class="row align-items-end gy-3 mb-4 mb-lg-5">
+          <div class="col-12 col-lg-8">
+            <h2 class="display-6 mb-2">Gallery</h2>
+            <p class="mb-0" style="color: rgba(15,23,42,.78); line-height:1.85;">
+              A quick look at the kind of exterior finish we aim for—clean geometry, controlled edges, and a refined presentation.
+            </p>
+          </div>
+          <div class="col-12 col-lg-4 text-lg-end">
+            <a class="btn btn-brand focus-ring" href="mailto:landscapingbyomar@gmail.com?subject=Gallery%20-%20Project%20Inquiry%20(Omar%27s%20Landscaping%20and%20Lawn%20Care%20inc)">
+              Ask About Your Yard
+              <i class="bi bi-arrow-right-short ms-1" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Asymmetric mosaic -->
+        <div class="row g-4">
+          <div class="col-12 col-lg-7">
+            <div class="gallery-tile lift" style="min-height: 420px;">
+              <img src="https://images.unsplash.com/photo-1657614328292-02c4f67a4a23?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4Mzg5MDV8MHwxfHNlYXJjaHwxfHxsYW5kc2NhcGluZyUyMGFuZCUyMGxhd24lMjBjYXJlJTIwZ2FsbGVyeXxlbnwxfDB8fHwxNzY4OTg5NjcyfDA&ixlib=rb-4.1.0&q=80&w=1080" alt="Landscaping gallery image 1">
+            </div>
+          </div>
+          <div class="col-12 col-lg-5">
+            <div class="row g-4">
+              <div class="col-12">
+                <div class="gallery-tile lift">
+                  <img src="https://images.unsplash.com/photo-1723903277912-ae89da70d6ae?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4Mzg5MDV8MHwxfHNlYXJjaHwyfHxsYW5kc2NhcGluZyUyMGFuZCUyMGxhd24lMjBjYXJlJTIwZ2FsbGVyeXxlbnwxfDB8fHwxNzY4OTg5NjcyfDA&ixlib=rb-4.1.0&q=80&w=1080" alt="Landscaping gallery image 2">
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="gallery-tile lift">
+                  <img src="https://images.unsplash.com/photo-1690994109327-f89898faf7bc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4Mzg5MDV8MHwxfHNlYXJjaHwzfHxsYW5kc2NhcGluZyUyMGFuZCUyMGxhd24lMjBjYXJlJTIwZ2FsbGVyeXxlbnwxfDB8fHwxNzY4OTg5NjcyfDA&ixlib=rb-4.1.0&q=80&w=1080" alt="Landscaping gallery image 3">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12">
+            <div class="gallery-tile lift" style="min-height: 260px;">
+              <img src="https://images.unsplash.com/photo-1667058303412-000e127f10c1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4Mzg5MDV8MHwxfHNlYXJjaHw0fHxsYW5kc2NhcGluZyUyMGFuZCUyMGxhd24lMjBjYXJlJTIwZ2FsbGVyeXxlbnwxfDB8fHwxNzY4OTg5NjcyfDA&ixlib=rb-4.1.0&q=80&w=1080" alt="Landscaping gallery image 4">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ (Optional) -->
+    <section id="faq">
+      <div class="container">
+        <div class="row align-items-end gy-3 mb-4 mb-lg-5">
+          <div class="col-12 col-lg-8">
+            <h2 class="display-6 mb-2">FAQ</h2>
+            <p class="mb-0" style="color: rgba(15,23,42,.78); line-height:1.85;">
+              Quick answers to help you move forward confidently.
+            </p>
+          </div>
+          <div class="col-12 col-lg-4 text-lg-end">
+            <a class="btn btn-brand focus-ring" href="mailto:landscapingbyomar@gmail.com?subject=Question%20-%20Omar%27s%20Landscaping%20and%20Lawn%20Care%20inc">
+              Ask a Question
+              <i class="bi bi-envelope ms-2" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-12 col-lg-7">
+            <div class="accordion" id="faqAccordion">
+              <div class="accordion-item">
+                <h3 class="accordion-header" id="q1">
+                  <button class="accordion-button focus-ring" type="button" data-bs-toggle="collapse" data-bs-target="#a1" aria-expanded="true" aria-controls="a1">
+                    What’s the best way to request a quote?
+                  </button>
+                </h3>
+                <div id="a1" class="accordion-collapse collapse show" aria-labelledby="q1" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body" style="color: rgba(15,23,42,.80); line-height:1.85;">
+                    Email <a href="mailto:landscapingbyomar@gmail.com" class="text-brand fw-bold text-decoration-none">landscapingbyomar@gmail.com</a>
+                    with your address (NJ), the services you want, and your preferred schedule window. We’ll reply to confirm next steps.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header" id="q2">
+                  <button class="accordion-button collapsed focus-ring" type="button" data-bs-toggle="collapse" data-bs-target="#a2" aria-expanded="false" aria-controls="a2">
+                    Do you handle ongoing maintenance or one-time work?
+                  </button>
+                </h3>
+                <div id="a2" class="accordion-collapse collapse" aria-labelledby="q2" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body" style="color: rgba(15,23,42,.80); line-height:1.85;">
+                    We support both—ongoing lawn care and property upkeep, as well as seasonal cleanups and targeted landscaping refreshes. Tell us what you need and we’ll recommend the most efficient approach.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header" id="q3">
+                  <button class="accordion-button collapsed focus-ring" type="button" data-bs-toggle="collapse" data-bs-target="#a3" aria-expanded="false" aria-controls="a3">
+                    Are you licensed and insured?
+                  </button>
+                </h3>
+                <div id="a3" class="accordion-collapse collapse" aria-labelledby="q3" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body" style="color: rgba(15,23,42,.80); line-height:1.85;">
+                    Yes—our standard trust commitment includes being licensed and insured.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-5">
+            <div class="asym-card p-4 p-lg-5 lift" style="border-radius: var(--radius-xl);">
+              <div class="d-flex align-items-start justify-content-between gap-3">
+                <div>
+                  <div class="fw-bold text-brand mb-1">Premium readiness check</div>
+                  <h3 class="h4 mb-2">Send 3 details in your email</h3>
+                  <p class="mb-0" style="color: rgba(15,23,42,.78); line-height:1.85;">
+                    Address, services needed, and timing preference—so we can respond with clarity.
+                  </p>
+                </div>
+                <div class="icon-badge" style="background: rgba(255,237,213,.9); border-color: rgba(2,6,23,.08); color: var(--brand-accent);">
+                  <i class="bi bi-list-check" aria-hidden="true"></i>
+                </div>
+              </div>
+
+              <hr class="my-4" style="border-color: rgba(2,6,23,.10); opacity:1;">
+
+              <div class="d-grid gap-2">
+                <a class="btn btn-brand focus-ring" href="mailto:landscapingbyomar@gmail.com?subject=Quote%20Request%20-%20Omar%27s%20Landscaping%20and%20Lawn%20Care%20inc&body=Address%3A%0A%0AServices%20needed%3A%0A%0APreferred%20timing%3A%0A">
+                  Compose Quote Email
+                  <i class="bi bi-envelope-paper ms-2" aria-hidden="true"></i>
+                </a>
+                <a class="btn btn-outline-secondary focus-ring" style="min-height:48px;border-radius:999px;font-weight:800;" href="#services">
+                  Review Services
+                  <i class="bi bi-arrow-up-right ms-2" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / CTA -->
+    <section id="contact" class="bg-ink">
+      <div class="container">
+        <div class="contact-shell">
+          <div class="row g-0">
+            <div class="col-12 col-lg-6 p-4 p-lg-5">
+              <div class="d-flex align-items-center gap-2 mb-3">
+                <span class="rounded-4 d-inline-flex align-items-center justify-content-center" style="width:44px;height:44px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);">
+                  <i class="bi bi-telephone-outbound text-white" aria-hidden="true"></i>
+                </span>
+                <div class="text-white fw-bold">Contact</div>
+              </div>
+
+              <h2 class="display-6 text-white mb-2">Ready for a cleaner, more refined exterior?</h2>
+              <p class="mb-4" style="color: rgba(255,255,255,.86); line-height:1.85;">
+                The fastest way to get started is by email. Share your address in NJ and what you need—lawn care, landscaping, seasonal cleanup—and we’ll reply with next steps.
+              </p>
+
+              <div class="row g-3">
+                <div class="col-12">
+                  <div class="p-3 rounded-4" style="background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);">
+                    <div class="d-flex align-items-center gap-3">
+                      <div class="icon-badge" style="background: rgba(15,118,110,.18); border-color: rgba(15,118,110,.26); color:#fff;">
+                        <i class="bi bi-envelope" aria-hidden="true"></i>
+                      </div>
+                      <div class="flex-grow-1">
+                        <div class="text-white fw-bold">Email</div>
+                        <a class="text-decoration-none" href="mailto:landscapingbyomar@gmail.com" style="color: rgba(255,255,255,.88);">
+                          landscapingbyomar@gmail.com
+                        </a>
+                      </div>
+                      <a class="btn btn-brand focus-ring" href="mailto:landscapingbyomar@gmail.com?subject=Quote%20Request%20-%20Omar%27s%20Landscaping%20and%20Lawn%20Care%20inc">
+                        Email Now
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-12">
+                  <div class="p-3 rounded-4" style="background: rgba(255,237,213,.10); border: 1px solid rgba(255,237,213,.18);">
+                    <div class="d-flex align-items-center gap-3">
+                      <div class="icon-badge" style="background: rgba(251,146,60,.18); border-color: rgba(251,146,60,.26); color:#fff;">
+                        <i class="bi bi-geo-alt" aria-hidden="true"></i>
+                      </div>
+                      <div class="flex-grow-1">
+                        <div class="text-white fw-bold">Serving</div>
+                        <div style="color: rgba(255,255,255,.88);">New Jersey (NJ)</div>
+                      </div>
+                      <a class="btn btn-outline-accent focus-ring" href="#services">Services</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-4 small" style="color: rgba(255,255,255,.72);">
+                <i class="bi bi-shield-check me-1" aria-hidden="true"></i>
+                Licensed & insured • High-contrast, premium finish • Mobile-first scheduling
+              </div>
+            </div>
+
+            <div class="col-12 col-lg-6">
+              <!-- Map (no custom image assets allowed; use accessible embedded map) -->
+              <div class="h-100" style="min-height: 360px; position: relative;">
+                <iframe
+                  title="Map of New Jersey service area"
+                  src="https://www.google.com/maps?q=New%20Jersey&output=embed"
+                  style="border:0; width:100%; height:100%; min-height: 360px; filter: contrast(1.05) saturate(1.05);"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"></iframe>
+                <div style="position:absolute; inset:0; pointer-events:none; background: linear-gradient(90deg, rgba(7,11,20,.88), rgba(7,11,20,.22));"></div>
+                <div style="position:absolute; left: 1.25rem; bottom: 1.25rem; right: 1.25rem; pointer-events:none;">
+                  <div class="p-3 rounded-4" style="background: rgba(7,11,20,.78); border: 1px solid rgba(255,255,255,.10);">
+                    <div class="d-flex align-items-start gap-3">
+                      <div class="icon-badge" style="background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.12); color:#fff;">
+                        <i class="bi bi-compass" aria-hidden="true"></i>
+                      </div>
+                      <div>
+                        <div class="text-white fw-bold">NJ Service Area</div>
+                        <div style="color: rgba(255,255,255,.80); line-height:1.6;">
+                          Email your location and needs for scheduling and confirmation.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-5" style="background:#050812; color: rgba(255,255,255,.86);">
+      <div class="container">
+        <div class="row gy-4">
+          <div class="col-12 col-lg-5">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <span class="d-inline-flex align-items-center justify-content-center rounded-4" style="width:40px;height:40px;background:rgba(15,118,110,.16);border:1px solid rgba(15,118,110,.24);">
+                <i class="bi bi-flower3 text-white" aria-hidden="true"></i>
+              </span>
+              <div class="fw-bold">Omar's Landscaping and Lawn Care inc</div>
+            </div>
+            <p class="mb-3" style="color: rgba(255,255,255,.74); line-height:1.85; max-width: 60ch;">
+              Premium landscaping and lawn care in New Jersey—built around consistent scheduling, clean finishing, and a luxury-minded exterior standard.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+              <a class="btn btn-brand focus-ring" href="mailto:landscapingbyomar@gmail.com?subject=Quote%20Request%20-%20Omar%27s%20Landscaping%20and%20Lawn%20Care%20inc">
+                Get Quote
+              </a>
+              <a class="btn btn-outline-accent focus-ring" href="#top">Back to top</a>
+            </div>
+          </div>
+
+          <div class="col-6 col-lg-3">
+            <div class="fw-bold text-white mb-2">Explore</div>
+            <ul class="list-unstyled mb-0" style="line-height:2;">
+              <li><a class="text-decoration-none" href="#services" style="color: rgba(255,255,255,.78);">Services</a></li>
+              <li><a class="text-decoration-none" href="#about" style="color: rgba(255,255,255,.78);">Why Us</a></li>
+              <li><a class="text-decoration-none" href="#reviews" style="color: rgba(255,255,255,.78);">Reviews</a></li>
+              <li><a class="text-decoration-none" href="#gallery" style="color: rgba(255,255,255,.78);">Gallery</a></li>
+              <li><a class="text-decoration-none" href="#faq" style="color: rgba(255,255,255,.78);">FAQ</a></li>
+            </ul>
+          </div>
+
+          <div class="col-6 col-lg-4">
+            <div class="fw-bold text-white mb-2">Contact</div>
+            <ul class="list-unstyled mb-0" style="line-height:2;">
+              <li>
+                <i class="bi bi-envelope me-2" aria-hidden="true"></i>
+                <a class="text-decoration-none" href="mailto:landscapingbyomar@gmail.com" style="color: rgba(255,255,255,.78);">
+                  landscapingbyomar@gmail.com
+                </a>
+              </li>
+              <li>
+                <i class="bi bi-geo-alt me-2" aria-hidden="true"></i>
+                <span style="color: rgba(255,255,255,.78);">New Jersey (NJ)</span>
+              </li>
+              <li>
+                <i class="bi bi-patch-check me-2" aria-hidden="true"></i>
+                <span style="color: rgba(255,255,255,.78);">Licensed & Insured</span>
+              </li>
+              <li class="small mt-2" style="color: rgba(255,255,255,.60);">
+                License # (not provided)
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <hr class="my-4" style="border-color: rgba(255,255,255,.12); opacity:1;">
+
+        <div class="d-flex flex-column flex-md-row justify-content-between gap-2">
+          <div class="small" style="color: rgba(255,255,255,.62);">
+            © <span id="year"></span> Omar's Landscaping and Lawn Care inc. All rights reserved.
+          </div>
+          <div class="small" style="color: rgba(255,255,255,.62);">
+            Brand colors: <span class="fw-bold" style="color:#fff;">#0f766e</span> / <span class="fw-bold" style="color:#fff;">#ffedd5</span> / <span class="fw-bold" style="color:#fff;">#fb923c</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Bootstrap Bundle (no jQuery) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Navbar elevation on scroll
+    const nav = document.querySelector('.navbar');
+    const onScroll = () => {
+      if (window.scrollY > 10) nav.classList.add('navbar-elevated');
+      else nav.classList.remove('navbar-elevated');
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Smooth scroll + close mobile menu on nav click
+    const navCollapseEl = document.getElementById('navMain');
+    const bsCollapse = () => bootstrap.Collapse.getInstance(navCollapseEl) || new bootstrap.Collapse(navCollapseEl, { toggle: false });
+
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const href = a.getAttribute('href');
+        if (!href || href === '#') return;
+
+        const target = document.querySelector(href);
+        if (!target) return;
+
+        e.preventDefault();
+
+        const y = target.getBoundingClientRect().top + window.scrollY - (nav?.offsetHeight || 0);
+        window.scrollTo({ top: y, behavior: 'smooth' });
+
+        // close mobile menu if open
+        if (window.getComputedStyle(navCollapseEl).display !== 'none' && navCollapseEl.classList.contains('show')) {
+          bsCollapse().hide();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
